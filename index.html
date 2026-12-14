@@ -2,6 +2,14 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5452G3M8');</script>
+<!-- End Google Tag Manager -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lale: Osmanlı taş eşleştirme oyunu, iPhone'da ücretsiz</title>
 <meta name="description" content="Aynı üç taşı eşleştir, Söğüt'ten İstanbul'a 20 şehri gez, 15 saray kartını topla. Reklamsız, süresiz, rahatlatıcı bir bulmaca. App Store'da ücretsiz.">
@@ -208,6 +216,9 @@ footer a:hover{color:var(--cream);text-decoration:underline}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5452G3M8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
 
 <header class="top">
@@ -404,6 +415,14 @@ footer a:hover{color:var(--cream);text-decoration:underline}
   // campaign token for App Store analytics: ?utm_campaign=x or ?ct=x is passed on as ct=
   var ct = q.get("ct") || q.get("utm_campaign") || q.get("utm_source");
   if(ct){ document.querySelectorAll(".js-store").forEach(function(a){ a.href = APP + "?ct=" + encodeURIComponent(ct.slice(0,40)) + "&mt=8" }) }
+
+  // App Store clicks for Tag Manager: event "app_store_click" with where = nav | hero | close | bar
+  document.querySelectorAll(".js-store").forEach(function(a){
+    a.addEventListener("click", function(){
+      var where = a.closest(".top")?"nav":a.closest("#hero-cta")?"hero":a.closest("#indir")?"close":"bar";
+      (window.dataLayer = window.dataLayer || []).push({event:"app_store_click", where:where, lang:lang, campaign:ct||""});
+    });
+  });
 
   // phone bar once the hero's button is out of view
   var bar = document.getElementById("bar"), cta = document.getElementById("hero-cta"), end = document.getElementById("indir");
