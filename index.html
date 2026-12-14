@@ -1,4 +1,419 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lale - Relax Game</title>
-<style>body{font-family:-apple-system,system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6;color:#2b2118;background:#fbf6ec}a{color:#9b1c2c}</style></head>
-<body><h1>Lale - Relax Game</h1><p>A relaxing Ottoman tile-matching puzzle.</p>
-<ul><li><a href="privacy.html">Privacy Policy / Gizlilik Politikası</a></li><li><a href="https://github.com/busenursahin/lale-relax-game/issues">Support / Destek</a></li></ul></body></html>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lale: Osmanlı taş eşleştirme oyunu, iPhone'da ücretsiz</title>
+<meta name="description" content="Aynı üç taşı eşleştir, Söğüt'ten İstanbul'a 20 şehri gez, 15 saray kartını topla. Reklamsız, süresiz, rahatlatıcı bir bulmaca. App Store'da ücretsiz.">
+<meta name="apple-itunes-app" content="app-id=6843667805">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lale - Relax Game">
+<meta property="og:title" content="Lale: Osmanlı taş eşleştirme oyunu">
+<meta property="og:description" content="Üç taşı eşleştir, tahtayı temizle. Reklam yok, süre yok. iPhone'da ücretsiz.">
+<meta property="og:image" content="https://busenursahin.github.io/lale-relax-game/share.jpg">
+<meta property="og:url" content="https://busenursahin.github.io/lale-relax-game/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://busenursahin.github.io/lale-relax-game/">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#123d37">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/poster_tr.jpg">
+<style>
+:root{
+  --bg:#123d37; --bg-2:#0d2f2a; --bg-3:#18493f;
+  --cream:#fbf3e0; --cream-2:#f1e4c4; --gold:#e8c46a; --gold-2:#c9a14a;
+  --red:#a3202f; --red-2:#bf2d3d; --ink:#2b2118; --mist:#d3e3dd;
+  --line:rgba(232,196,106,.28);
+  --wrap:1160px; --gut:20px; --r:22px;
+  --serif:"Playfair Display",Georgia,serif; --sans:"Nunito",-apple-system,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--cream);font:400 17px/1.6 var(--sans);overflow-x:hidden}
+/* the game's own star-tile pattern, drawn faint over the green */
+.pattern{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23e8c46a' stroke-opacity='.07' stroke-width='1.5'%3E%3Cpath d='M48 20l8 20 20 8-20 8-8 20-8-20-20-8 20-8z'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3C/g%3E%3C/svg%3E");}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--cream);color:var(--ink);padding:10px 14px;border-radius:10px;z-index:100;font-weight:700}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(13,47,42,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 24px/1 var(--serif);color:var(--gold)}
+.brand img{width:36px;height:36px;border-radius:9px}
+.nav{display:flex;gap:26px;margin-left:auto;font-weight:700;font-size:15px}
+.nav a{text-decoration:none;color:var(--mist);padding:10px 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .25s,color .2s}
+.nav a:hover{color:var(--cream);background-size:100% 2px}
+.lang{background:none;border:1px solid var(--line);color:var(--cream);font:800 13px/1 var(--sans);border-radius:999px;height:36px;padding:0 12px;cursor:pointer;letter-spacing:.04em}
+.lang:hover{border-color:var(--gold)}
+.top .btn-sm{margin-left:0}
+@media (max-width:820px){.nav{display:none}.lang{margin-left:auto}}
+
+/* buttons */
+.store{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;text-decoration:none;border-radius:14px;padding:11px 22px 11px 18px;border:1.5px solid rgba(255,255,255,.55);transition:transform .15s,box-shadow .2s,border-color .2s;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.store:hover{transform:translateY(-2px);border-color:#fff;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.store:active{transform:translateY(1px) scale(.98)}
+.store svg{width:30px;height:37px;flex:none}
+.store span{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.store small{font:600 12px/1.1 -apple-system,system-ui,sans-serif;letter-spacing:.01em}
+.store b{font:600 26px/1.05 -apple-system,system-ui,sans-serif;letter-spacing:-.02em}
+.btn-sm{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;font:800 15px/1 var(--sans);text-decoration:none;border:1.5px solid var(--gold);transition:transform .15s,background .2s}
+.btn-sm:hover{background:var(--red-2);transform:translateY(-1px)}
+.btn-sm:active{transform:scale(.97)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 72px;background:radial-gradient(120% 80% at 75% 30%,#1f5a4f 0%,var(--bg) 55%,var(--bg-2) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:800 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--gold)}
+h1{margin:18px 0 0;font:800 clamp(64px,10vw,128px)/.92 var(--serif);color:var(--gold);letter-spacing:-.01em;text-shadow:0 4px 0 rgba(43,33,24,.55)}
+h1 .sub{display:block;margin-top:14px;font:700 clamp(24px,3.2vw,36px)/1.15 var(--sans);color:var(--cream);text-shadow:none;letter-spacing:0}
+.lead{margin:22px 0 0;max-width:30em;font-size:19px;color:var(--mist)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:30px}
+.cta-note{font-size:14px;color:var(--mist);line-height:1.4}
+.cta-note b{color:var(--cream)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;padding:0;list-style:none}
+.facts li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--cream);background:rgba(13,47,42,.5)}
+.facts li b{color:var(--gold)}
+
+.stage{position:relative;display:flex;justify-content:center}
+.phone{position:relative;width:min(330px,78vw);aspect-ratio:644/1398;border-radius:46px;padding:10px;background:linear-gradient(145deg,#2c2620,#0c0a08);box-shadow:0 0 0 2px var(--gold-2),0 40px 80px rgba(0,0,0,.5);z-index:2}
+.phone>*{width:100%;height:100%;object-fit:cover;border-radius:37px;background:var(--bg-2)}
+.float{position:absolute;width:92px;height:92px;z-index:3;filter:drop-shadow(0 14px 20px rgba(0,0,0,.4));animation:bob 5s ease-in-out infinite}
+.float img{width:100%;height:100%}
+.f1{left:4%;top:12%;transform:rotate(-12deg)}
+.f2{right:2%;bottom:16%;animation-delay:-2.5s;width:78px;height:78px}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+
+/* entrance, once */
+@media (prefers-reduced-motion:no-preference){
+  .in{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .in.d1{animation-delay:.08s}.in.d2{animation-delay:.18s}.in.d3{animation-delay:.28s}.in.d4{animation-delay:.4s}
+  .stage.in{animation-delay:.2s}
+}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* sections */
+section{padding:104px 0}
+.alt{background:var(--bg-2)}
+.cream{background:var(--cream);color:var(--ink)}
+h2{margin:0;font:700 clamp(34px,4.6vw,56px)/1.06 var(--serif);color:var(--gold)}
+.cream h2{color:var(--red)}
+.kicker{margin:0 0 14px;font:800 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+.cream .kicker{color:#7a6a52}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split.rev .shot{order:-1}
+.body{margin:20px 0 0;font-size:18px;max-width:32em;color:var(--mist)}
+.cream .body{color:#5b4a37}
+.shot{display:flex;justify-content:center}
+.shot .phone{width:min(300px,72vw)}
+
+/* steps */
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid #ead9b3;border-radius:var(--r);padding:18px 20px;transition:transform .2s,box-shadow .2s}
+.steps li:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(43,33,24,.1)}
+.steps .n{width:56px;height:56px;border-radius:14px;background:var(--cream);border:2px solid var(--gold-2);box-shadow:0 4px 0 #b98f4f;display:grid;place-items:center;font:800 26px/1 var(--serif);color:var(--red)}
+.steps h3{margin:2px 0 4px;font:800 19px/1.3 var(--sans);color:var(--ink)}
+.steps p{margin:0;font-size:16px;color:#5b4a37}
+.combo{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.combo span{font:700 14px/1 var(--serif);padding:7px 11px;border-radius:999px;background:var(--red);color:var(--cream)}
+
+/* route */
+.route{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none;max-width:34em}
+.route li{font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mist)}
+.route li.k{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.big{display:flex;align-items:baseline;gap:14px;margin-top:30px}
+.big b{font:800 56px/1 var(--serif);color:var(--gold)}
+.big span{font-weight:700;color:var(--cream);max-width:14em;line-height:1.35}
+
+/* cards (characters) */
+.names{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none;max-width:34em}
+.names li{font:700 15px/1 var(--serif);padding:9px 13px;border-radius:10px;background:#fff;border:1px solid #ead9b3;color:var(--ink)}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.card{background:var(--bg-3);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--cream);display:grid;place-items:center;box-shadow:0 4px 0 #b98f4f;margin-bottom:18px}
+.card .ic svg{width:28px;height:28px}
+.card h3{margin:0 0 6px;font:800 20px/1.25 var(--sans);color:var(--cream)}
+.card p{margin:0;font-size:16px;color:var(--mist)}
+
+/* close */
+.close{text-align:center;padding:120px 0 128px;background:radial-gradient(90% 90% at 50% 0%,#22604f 0%,var(--bg) 60%)}
+.close img.icon{width:112px;height:112px;border-radius:26px;margin:0 auto 26px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.close h2{font-size:clamp(40px,6vw,72px)}
+.close .body{margin:18px auto 0;text-align:center}
+.close .cta{justify-content:center}
+
+footer{background:var(--bg-2);border-top:1px solid var(--line);padding:34px 0 40px;font-size:14px;color:var(--mist)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+footer a{text-decoration:none;display:inline-block;padding:12px 0}
+footer a:hover{color:var(--cream);text-decoration:underline}
+
+/* phone action bar: appears once the hero's button has scrolled away */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(13,47,42,.96);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .3s}
+.bar.show{transform:none}
+.bar img{width:44px;height:44px;border-radius:11px}
+.bar div{flex:1;line-height:1.2}
+.bar b{display:block;font:700 17px/1.2 var(--serif);color:var(--gold)}
+.bar small{font-size:13px;color:var(--mist)}
+.bar .btn-sm{height:46px;padding:0 24px;font-size:16px}
+
+@media (min-width:1024px){
+  .hero{min-height:calc(100vh - 64px);display:flex;align-items:center}
+  .hero>.wrap{width:100%}
+  main>section:not(.hero){min-height:100vh;display:flex;align-items:center}
+  main>section:not(.hero)>.wrap{width:100%}
+}
+@media (max-width:960px){
+  .feat{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  body{font-size:16px}
+  .bar{display:flex}
+  footer{padding-bottom:110px}
+  .top .btn-sm{display:none}
+  .hero{padding:28px 0 56px}
+  .hero .wrap,.split{grid-template-columns:1fr;gap:40px}
+  .split.rev .shot{order:0}
+  .hero .copy{text-align:center}
+  .eyebrow::before{display:none}
+  .lead{margin-left:auto;margin-right:auto;font-size:17px}
+  .cta,.facts{justify-content:center}
+  .cta{flex-direction:column;gap:12px}
+  .phone{border-radius:40px}.phone>*{border-radius:31px}
+  .float{width:70px;height:70px}.f2{width:60px;height:60px}
+  section{padding:72px 0}
+  .big b{font-size:48px}
+}
+@media (max-width:520px){
+  .feat{grid-template-columns:1fr;gap:12px;margin-top:32px}
+  .card{display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding:18px}
+  .card .ic{grid-row:span 2;margin:0}
+  .card h3{margin:2px 0 4px;font-size:18px}
+  .card p{font-size:15px}
+  .hero .phone{width:min(290px,74vw)}
+  .steps li{grid-template-columns:48px 1fr;padding:16px}
+  .steps .n{width:48px;height:48px;font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Lale"><img src="img/icon.png" alt="" width="36" height="36">Lale</a>
+    <nav class="nav" aria-label="Sayfa">
+      <a href="#oynanis" data-i18n="nav1">Oynanış</a>
+      <a href="#yolculuk" data-i18n="nav2">Yolculuk</a>
+      <a href="#galeri" data-i18n="nav3">Saray Galerisi</a>
+    </nav>
+    <button class="lang" type="button" id="lang" aria-label="Switch to English">EN</button>
+    <a class="btn-sm js-store" href="https://apps.apple.com/app/id6843667805" data-i18n="get">Ücretsiz İndir</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero pattern" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <span class="eyebrow in" data-i18n="eyebrow">iPhone için · Ücretsiz</span>
+      <h1 class="in d1">Lale <span class="sub" data-i18n="h1sub">Osmanlı taş eşleştirme oyunu</span></h1>
+      <p class="lead in d2" data-i18n="lead">Aynı üç taşı tepside buluştur, tahtayı temizle. Süre baskısı yok, reklam yok; arkada hicaz makamında ud ve kanun çalıyor.</p>
+      <div class="cta in d3" id="hero-cta">
+        <a class="store js-store" href="https://apps.apple.com/app/id6843667805">
+          <svg viewBox="0 0 256 315" aria-hidden="true"><path fill="currentColor" d="M213.8 167c.4 47.6 41.7 63.4 42.2 63.6-.3 1.1-6.6 22.6-21.8 44.7-13.1 19.2-26.7 38.2-48.1 38.6-21.1.4-27.8-12.5-51.9-12.5-24.1 0-31.6 12.1-51.5 12.9-20.7.8-36.4-20.7-49.6-39.8C6.1 235.6-14.6 164.3 13.1 116.2c13.8-23.9 38.4-39 65.1-39.4 20.3-.4 39.5 13.7 51.9 13.7 12.4 0 35.7-16.9 60.2-14.4 10.2.4 39 4.1 57.5 31.2-1.5.9-34.3 20-34 59.7M174.2 50.2C185.2 36.9 192.6 18.4 190.6 0c-15.8.6-35 10.5-46.3 23.8-10.2 11.8-19.1 30.6-16.7 48.6 17.6 1.4 35.7-9 46.6-22.2"/></svg>
+          <span><small data-i18n="badgeTop">App Store'dan</small><b data-i18n="badgeMain">İndirin</b></span>
+        </a>
+        <span class="cta-note" data-i18n-html="note"><b>Ücretsiz</b> · iOS 15 ve üzeri</span>
+      </div>
+      <ul class="facts in d4">
+        <li data-i18n-html="fact1"><b>100</b> seviye</li>
+        <li data-i18n-html="fact2"><b>20</b> şehir</li>
+        <li data-i18n-html="fact3"><b>15</b> saray kartı</li>
+        <li data-i18n="fact4">Reklamsız</li>
+      </ul>
+    </div>
+    <div class="stage in">
+      <div class="float f1" aria-hidden="true"><img src="img/tile-tulip.svg" alt=""></div>
+      <div class="phone">
+        <video id="film" autoplay muted loop playsinline preload="metadata" poster="img/poster_tr.jpg" aria-label="Lale oynanış videosu">
+          <source src="img/preview_tr.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="float f2" aria-hidden="true"><img src="img/tile-tulip.svg" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="cream" id="oynanis">
+  <div class="wrap split">
+    <div>
+      <h2 data-i18n="h2a">Üç taş, altı yuvalı tepsi</h2>
+      <p class="body" data-i18n="b1">Kurallar bir dakikada öğrenilir. Zorluk seviyeler ilerledikçe yavaş yavaş artar.</p>
+      <ol class="steps">
+        <li><span class="n">1</span><div><h3 data-i18n="s1h">Üstü açık bir taşa dokun</h3><p data-i18n="s1p">Taş alttaki tepsiye iner. Altındaki taşlar sırayla açılır.</p></div></li>
+        <li><span class="n">2</span><div><h3 data-i18n="s2h">Aynısından üç tane topla</h3><p data-i18n="s2p">Çay bardağı, kahve fincanı, lale, hançer: üç eş taş buluşunca tepsiden kalkar.</p></div></li>
+        <li><span class="n">3</span><div><h3 data-i18n="s3h">Tepsi dolmadan tahtayı bitir</h3><p data-i18n="s3p">Hızlı eşleşmeler kombo yapar; üçüncü komboda tepsi 12 saniyeliğine yedinci yuvayı açar.</p>
+          <div class="combo" aria-hidden="true"><span>Güzel!</span><span>Harika!</span><span>Muhteşem!</span><span>Maşallah!</span></div></div></li>
+      </ol>
+    </div>
+    <div class="shot"><div class="phone"><img data-shot="2_game" src="img/tr_2_game.jpg" alt="Lale oyun tahtası: çay, kahve ve lale taşları, altta altı yuvalı tepsi" width="644" height="1398" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="pattern" id="yolculuk">
+  <div class="wrap split rev">
+    <div>
+      <p class="kicker" data-i18n="k2">Seyahat haritası</p>
+      <h2 data-i18n="h2b">Söğüt'ten İstanbul'a 20 şehir</h2>
+      <p class="body" data-i18n="b2">Evliya Çelebi'nin izinden gidiyorsun. Kazandığın her seviye 4 lale getirir; lalelerle yoldaki dikenli gülü, yıkık duvarı, demir kapıyı açarsın. Sis kalkar, sıradaki şehir görünür.</p>
+      <ul class="route" aria-label="Şehirlerden bazıları">
+        <li class="k">Söğüt</li><li>İznik</li><li>Bursa</li><li>Kütahya</li><li>Konya</li><li>Kapadokya</li><li>Amasya</li><li>Trabzon</li><li>Van</li><li>Mardin</li><li>Kahire</li><li>Edirne</li><li class="k">İstanbul</li>
+      </ul>
+      <div class="big"><b>520</b><span data-i18n="tulips">lale tüm yolu açar, her durakta altın ödülü bekler</span></div>
+    </div>
+    <div class="shot"><div class="phone"><img data-shot="3_journey" src="img/tr_3_journey.jpg" alt="Seyahat haritası: Kütahya durağı, lale ile açılan yol" width="644" height="1398" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="cream" id="galeri">
+  <div class="wrap split">
+    <div>
+      <h2 data-i18n="h2c">15 saray kartı, 15 hayat hikâyesi</h2>
+      <p class="body" data-i18n="b3">Seviyeler ilerledikçe galeride yeni bir kart açılır. Her kartta o kişinin yılları, unvanı ve kısa bir biyografisi var.</p>
+      <ul class="names">
+        <li>Kanuni Sultan Süleyman</li><li>Hürrem Sultan</li><li>Mimar Sinan</li><li>Fatih Sultan Mehmed</li><li>Mihrimah Sultan</li><li>Piri Reis</li><li>Barbaros Hayreddin Paşa</li><li>Kösem Sultan</li><li>Evliya Çelebi</li><li>Matrakçı Nasuh</li>
+      </ul>
+    </div>
+    <div class="shot"><div class="phone"><img data-shot="4_gallery" src="img/tr_4_gallery.jpg" alt="Saray Galerisi: Kâtip Çelebi, Piri Reis, Hürrem Sultan ve diğer kartlar" width="644" height="1398" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="alt pattern" id="ozellikler">
+  <div class="wrap">
+    <h2 data-i18n="h2d">Kendi hızında, kendi molanda</h2>
+    <div class="feat">
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#a3202f" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
+        <h3 data-i18n="c1h">Süre sayacı yok</h3><p data-i18n="c1p">Saat işlemez. Bir seviyeyi çay molasında da bitirirsin, yatmadan önce de.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#a3202f" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M4 4l16 16"/></svg></div>
+        <h3 data-i18n="c2h">Reklam yok</h3><p data-i18n="c2p">Oyunun ortasında video çıkmaz. Uygulama içi satın alma tamamen isteğe bağlı.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#a3202f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L15 9M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/></svg></div>
+        <h3 data-i18n="c3h">Dört güçlendirici</h3><p data-i18n="c3p">Geri Al, Sihir, Karıştır ve tepsi dolunca seni bir kez kurtaran Nazar Boncuğu.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#a3202f" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></div>
+        <h3 data-i18n="c4h">Beş dil</h3><p data-i18n="c4p">Türkçe, İngilizce, Almanca, Fransızca ve İspanyolca.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="close pattern" id="indir">
+  <div class="wrap">
+    <img class="icon" src="apple-touch-icon.png" alt="Lale uygulama simgesi" width="112" height="112" loading="lazy">
+    <h2 data-i18n="h2e">Lale'yi iPhone'una indir</h2>
+    <p class="body" data-i18n="b5">Ücretsiz. İlk seviye bir dakika sürer.</p>
+    <div class="cta">
+      <a class="store js-store" href="https://apps.apple.com/app/id6843667805">
+        <svg viewBox="0 0 256 315" aria-hidden="true"><path fill="currentColor" d="M213.8 167c.4 47.6 41.7 63.4 42.2 63.6-.3 1.1-6.6 22.6-21.8 44.7-13.1 19.2-26.7 38.2-48.1 38.6-21.1.4-27.8-12.5-51.9-12.5-24.1 0-31.6 12.1-51.5 12.9-20.7.8-36.4-20.7-49.6-39.8C6.1 235.6-14.6 164.3 13.1 116.2c13.8-23.9 38.4-39 65.1-39.4 20.3-.4 39.5 13.7 51.9 13.7 12.4 0 35.7-16.9 60.2-14.4 10.2.4 39 4.1 57.5 31.2-1.5.9-34.3 20-34 59.7M174.2 50.2C185.2 36.9 192.6 18.4 190.6 0c-15.8.6-35 10.5-46.3 23.8-10.2 11.8-19.1 30.6-16.7 48.6 17.6 1.4 35.7-9 46.6-22.2"/></svg>
+        <span><small data-i18n="badgeTop">App Store'dan</small><b data-i18n="badgeMain">İndirin</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Buse Nur Şahin</span>
+    <nav aria-label="Alt bağlantılar">
+      <a href="privacy.html" data-i18n="privacy">Gizlilik Politikası</a>
+      <a href="https://github.com/busenursahin/lale-relax-game/issues" data-i18n="support">Destek</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <img src="img/icon.png" alt="" width="44" height="44">
+  <div><b>Lale</b><small data-i18n="barSub">Ücretsiz · iPhone</small></div>
+  <a class="btn-sm js-store" href="https://apps.apple.com/app/id6843667805" tabindex="-1" data-i18n="barBtn">İndir</a>
+</div>
+
+<script>
+(function(){
+  var APP = "https://apps.apple.com/app/id6843667805";
+  var EN = {
+    skip:"Skip to content", nav1:"How to play", nav2:"Journey", nav3:"Palace Gallery", get:"Get it free",
+    eyebrow:"For iPhone · Free", h1sub:"An Ottoman tile matching game",
+    lead:"Bring three matching tiles together in your tray and clear the board. No timers, no ads, and oud and kanun playing softly in the background.",
+    badgeTop:"Download on the", badgeMain:"App Store", note:"<b>Free</b> · iOS 15 or later",
+    fact1:"<b>100</b> levels", fact2:"<b>20</b> cities", fact3:"<b>15</b> palace cards", fact4:"No ads",
+    k1:"How to play", h2a:"Three tiles, a six-slot tray", b1:"You learn the rules in a minute. The challenge grows slowly as the levels go on.",
+    s1h:"Tap a free tile", s1p:"It drops into the tray below, and the tiles under it open up.",
+    s2h:"Collect three of a kind", s2p:"Tea glass, coffee cup, tulip, dagger: three matching tiles leave the tray together.",
+    s3h:"Clear the board before the tray fills", s3p:"Quick matches build a combo; the third combo opens a seventh slot for 12 seconds.",
+    k2:"Travel map", h2b:"20 cities from Söğüt to Istanbul",
+    b2:"You follow the road of Evliya Çelebi. Every level you win gives you 4 tulips; spend them to clear thorny roses, broken walls and iron gates. The fog lifts and the next city appears.",
+    tulips:"tulips open the whole road, with a gold reward at every stop",
+    k3:"Palace Gallery", h2c:"15 palace cards, 15 life stories", b3:"A new card opens in the gallery as you progress. Each one shows the person's years, title and a short biography.",
+    k4:"Why Lale", h2d:"At your own pace, on your own break",
+    c1h:"No timers", c1p:"The clock never runs. Finish a level on a tea break or before bed.",
+    c2h:"No ads", c2p:"No videos pop up mid-game. In-app purchases are entirely optional.",
+    c3h:"Four boosters", c3p:"Undo, Magic, Shuffle, and the Evil Eye bead that saves you once when the tray fills.",
+    c4h:"Five languages", c4p:"English, Turkish, German, French and Spanish.",
+    h2e:"Get Lale on your iPhone", b5:"Free. Your first level takes about a minute.",
+    privacy:"Privacy Policy", support:"Support", barSub:"Free · iPhone", barBtn:"Get"
+  };
+  var TR = {}, lang = "tr";
+  document.querySelectorAll("[data-i18n]").forEach(function(e){TR[e.dataset.i18n]=e.textContent});
+  document.querySelectorAll("[data-i18n-html]").forEach(function(e){TR[e.dataset.i18nHtml]=e.innerHTML});
+  var film = document.getElementById("film"), btn = document.getElementById("lang");
+  function set(l){
+    lang = l; var d = l==="en"?EN:TR;
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-i18n]").forEach(function(e){if(d[e.dataset.i18n])e.textContent=d[e.dataset.i18n]});
+    document.querySelectorAll("[data-i18n-html]").forEach(function(e){if(d[e.dataset.i18nHtml])e.innerHTML=d[e.dataset.i18nHtml]});
+    document.querySelectorAll("[data-shot]").forEach(function(i){i.src="img/"+l+"_"+i.dataset.shot+".jpg"});
+    if(film && film.dataset.l!==l){film.dataset.l=l;film.poster="img/poster_"+l+".jpg";film.querySelector("source").src="img/preview_"+l+".mp4";film.load();var p=film.play();if(p&&p.catch)p.catch(function(){})}
+    btn.textContent = l==="en"?"TR":"EN";
+    btn.setAttribute("aria-label", l==="en"?"Türkçeye geç":"Switch to English");
+    document.title = l==="en"?"Lale: Ottoman tile matching game, free on iPhone":"Lale: Osmanlı taş eşleştirme oyunu, iPhone'da ücretsiz";
+  }
+  var q = new URLSearchParams(location.search);
+  var want = q.get("lang") || ((navigator.language||"tr").toLowerCase().indexOf("tr")===0 ? "tr" : "en");
+  if(film) film.dataset.l = "tr";
+  if(want==="en") set("en");
+  btn.addEventListener("click", function(){ set(lang==="en"?"tr":"en") });
+
+  // campaign token for App Store analytics: ?utm_campaign=x or ?ct=x is passed on as ct=
+  var ct = q.get("ct") || q.get("utm_campaign") || q.get("utm_source");
+  if(ct){ document.querySelectorAll(".js-store").forEach(function(a){ a.href = APP + "?ct=" + encodeURIComponent(ct.slice(0,40)) + "&mt=8" }) }
+
+  // phone bar once the hero's button is out of view
+  var bar = document.getElementById("bar"), cta = document.getElementById("hero-cta"), end = document.getElementById("indir");
+  if("IntersectionObserver" in window){
+    var heroOut=false, closeIn=false;
+    function upd(){ var s = heroOut && !closeIn; bar.classList.toggle("show", s); bar.setAttribute("aria-hidden", s?"false":"true"); bar.querySelector("a").tabIndex = s?0:-1 }
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.target===cta) heroOut = !e.isIntersecting && e.boundingClientRect.top < 0; else closeIn = e.isIntersecting }); upd() }).observe(cta);
+    new IntersectionObserver(function(es){ closeIn = es[0].isIntersecting; upd() }).observe(end);
+  }
+})();
+</script>
+</body>
+</html>
