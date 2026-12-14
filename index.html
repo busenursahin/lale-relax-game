@@ -9,6 +9,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-5452G3M8');</script>
 <!-- End Google Tag Manager -->
+<!-- Google Analytics 4 (G-99NCMRPQ5T), loaded directly: do not add a second GA4 tag for this ID in Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-99NCMRPQ5T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-99NCMRPQ5T');</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lale: Osmanlı taş eşleştirme oyunu, iPhone'da ücretsiz</title>
@@ -421,6 +424,7 @@ footer a:hover{color:var(--cream);text-decoration:underline}
     a.addEventListener("click", function(){
       var where = a.closest(".top")?"nav":a.closest("#hero-cta")?"hero":a.closest("#indir")?"close":"bar";
       (window.dataLayer = window.dataLayer || []).push({event:"app_store_click", where:where, lang:lang, campaign:ct||""});
+      if (window.gtag) gtag("event", "app_store_click", {where:where, page_lang:lang, campaign:ct||"", transport_type:"beacon"});
     });
   });
 
